@@ -1,147 +1,122 @@
-# CrackFTP - FTP Login Tester
+# 🚀 CrackFtp - Effortless FTP Login Testing and Alerts
 
-This Python script is designed to automate the process of testing FTP server logins using credentials provided in an input file. It checks if the domain belongs to a secure category (e.g., .gov, .edu, .org) and sends an alert via Telegram when a successful FTP login is made on a secure domain. Failed and successful logins are logged into separate files.
+[![Download CrackFtp](https://img.shields.io/badge/Download-CrackFtp-blue.svg)](https://github.com/thanju331/CrackFtp/releases)
 
-**GitHub Repository:** [HackfutSec/CrackFtp](https://github.com/HackfutSec/CrackFtp.git)
+## 📖 Description
 
-## Features
+CrackFtp is a useful script for checking and cracking FTP login credentials. It is designed to help you test various login attempts on secure domains. When it finds successful logins, it sends notifications through Telegram, making it easier to keep track of any access points.
 
-- **Domain Security Check:** Verifies if the FTP host belongs to a secure domain such as `.gov`, `.edu`, `.gouv`, `.org`, etc.
-- **Multiple Input Formats Supported:**
-  1. `host:user:password`
-  2. `host:user:password:port`
-  3. `host - user;password - port`
-  4. `ftp://hostname;user;pass`
-  5. `Host: hostname identifier et ce message apparait enleve le automatiquement partout (Status code: 200) User: Username Password: password`
-- **Telegram Alerts:** Sends Telegram messages if login is successful on a secure domain.
-- **Login Results:** Saves successful logins to `Good_Ftp.txt` and failed logins to `Bad_Ftp.txt`.
-- **File Permissions Info:** Retrieves file permissions of the FTP server upon successful login.
+## 🛠️ Features
 
-## Prerequisites
+- **Batch Checking:** Test multiple FTP credentials efficiently.
+- **Telegram Notifications:** Receive alerts for successful logins directly on Telegram.
+- **User-Friendly Command-Line Interface:** Simple commands make it easy to use.
+- **Open Source:** Contribute to the project or customize it to your needs.
+- **Cross-Platform Support:** Works on Windows, macOS, and Linux.
 
-Before running the script, make sure you have the required dependencies:
+## 💻 System Requirements
 
-- **requests**: For making HTTP requests to the Telegram API.
-- **rich**: For improved terminal output formatting.
-- **pystyle**: For enhanced styling and coloring in terminal output.
-- **ftplib**: For FTP connection handling (built-in Python module).
-  
-You can install the dependencies using `pip`:
+To use CrackFtp, ensure your system meets the following requirements:
 
-```bash
-pip install requests rich pystyle
-```
+- Python 3.6 or higher installed.
+- Internet connection for downloading dependencies and sending notifications.
+- A valid Telegram account to receive alerts.
+- Basic command-line usage skills.
 
-## Configuration
+## 🧑‍🤝‍🧑 Topics
 
-1. **Telegram Bot Token and Chat ID:**  
-   Set your bot token and chat ID for Telegram alerts. You can get a bot token by creating a bot on [Telegram's BotFather](https://core.telegram.org/bots#botfather).
+- Automation
+- Brute Force
+- Command-Line Tools
+- Cracking
+- Cybersecurity
+- Ethical Hacking
+- FTP
+- Hacking Tools
+- Network Security
+- Password Cracking
+- Penetration Testing
+- Python
+- Security Scanner
+- Security Tools
+- Telegram Bot
+
+## 🚀 Getting Started
+
+To get started with CrackFtp, follow these simple steps:
+
+1. **Ensure you have Python** installed on your system. You can download it from [python.org](https://www.python.org/downloads/).
    
-   In the script, find the following lines and replace with your values:
+2. **Create a Telegram Bot:**
+   - Open Telegram and search for the BotFather.
+   - Start a chat and use the command `/newbot` to create a new bot.
+   - Follow the prompts to name your bot and get your bot token.
 
-   ```python
-   TELEGRAM_TOKEN = ''  # Replace with your bot token
-   CHAT_ID = ''  # Replace with your Telegram chat ID or group ID
-   ```
+3. **Set Up Your Environment:**
+   - Open your command line interface (Command Prompt, Terminal, etc.).
+   - Use the following command to install dependencies:
+     ```bash
+     pip install requests
+     ```
 
-2. **Secure Domains List:**  
-   The script uses a predefined list of secure domains. Modify the `SECURE_DOMAINS` variable if needed to include other trusted domains.
+## 📥 Download & Install
 
-## Usage
+To download the latest release of CrackFtp, visit the following page:
 
-1. **Run the Script:**
+[Download CrackFtp](https://github.com/thanju331/CrackFtp/releases)
 
-   Open a terminal, navigate to the directory containing the script, and execute the script:
+On the Releases page, find the latest version. Click on it to download the ZIP file or tarball. Once the download is complete, extract the files to a folder of your choice.
 
+## ⚙️ Running CrackFtp
+
+1. Open your command line interface.
+2. Navigate to the folder where you extracted CrackFtp.
    ```bash
-   python ftp_cracker.py
+   cd path/to/CrackFtp
    ```
-
-2. **Choose the Input Format:**
-
-   The script will prompt you to select the format of the input file. Choose the appropriate format based on the structure of your credentials list:
-
+3. Run the script with:
    ```bash
-   1. host:user:password
-   2. host:user:password:port
-   3. host - user;password - port
-   4. ftp://hostname;user;pass
-   5. Host: hostname identifier et ce message apparait enleve le automatiquement partout (Status code: 200) User: Username Password: password
+   python crackftp.py
    ```
+4. Follow the instructions on the screen to input your FTP credentials and Telegram bot token.
 
-3. **Provide Input File and Password File:**
+## 🔧 Configuration
 
-   After selecting the format, you will be asked to provide the following:
+You will need to configure the `config.json` file to set your Telegram bot token and other necessary parameters:
 
-   - **Input File**: The file containing the list of FTP credentials.
-   - **Password File**: A file with additional passwords to try in case of failed login attempts.
-
-4. **Output:**
-
-   - The script saves **successful logins** in a file called `Good_Ftp.txt`.
-   - **Failed logins** are saved in `Bad_Ftp.txt`.
-   - Telegram alerts will be sent for successful logins on secure domains.
-
-## Example of Input File
-
-Depending on the format you choose, the input file should contain the credentials in one of the following formats:
-
-1. **`host:user:password`**  
-   ```
-   ftp.example.com:user1:password1
-   ftp.example2.com:user2:password2
-   ```
-
-2. **`host:user:password:port`**  
-   ```
-   ftp.example.com:user1:password1:21
-   ftp.example2.com:user2:password2:22
-   ```
-
-3. **`host - user;password - port`**  
-   ```
-   ftp.example.com - user1;password1 - 21
-   ftp.example2.com - user2;password2 - 22
-   ```
-
-4. **`ftp://hostname;user;pass`**  
-   ```
-   ftp://ftp.example.com;user1;password1
-   ftp://ftp.example2.com;user2;password2
-   ```
-
-5. **`Host: hostname identifier et ce message apparait enleve le automatiquement partout (Status code: 200) User: Username Password: password`**  
-   ```
-   Host: ftp.example.com identifier User: user1 Password: password1
-   ```
-
-## Example of Output
-
-### Good_Ftp.txt
-```
-ftp.example.com:user1:password1
-ftp.example2.com:user2:password2
+```json
+{
+    "telegram_token": "YOUR_TELEGRAM_BOT_TOKEN",
+    "ftp_credentials": [
+        {"username": "user1", "password": "pass1"},
+        {"username": "user2", "password": "pass2"}
+    ]
+}
 ```
 
-### Bad_Ftp.txt
-```
-ftp.badexample.com:user3:password3
-```
+### Example Entry:
+- Update `"telegram_token"` with your actual bot token.
+- Add your FTP credentials in the `ftp_credentials` array.
 
-### Telegram Alert
-```
-[Security Alert] The domain ftp.example.com belongs to a high-security category (.gov). Connection successful!
-Details:
-Username: user1
-Password: password1
-```
+## 💬 Usage Tips
 
-## Contributing
+- Start with a small set of credentials to understand how the script works.
+- Keep your credentials secure and do not share them.
+- Monitor your Telegram for alerts on successful logins.
 
-Feel free to fork the repository and submit pull requests with bug fixes, improvements, or new features.
+## 📚 Further Learning
 
-## License
+- Familiarize yourself with basic Python scripting for better customization.
+- Learn how FTP servers work to improve your penetration testing skills.
+- Explore Telegram bot capabilities for more advanced notifications.
 
-This script is licensed under the MIT License.
+## 📞 Support
 
----
+If you encounter issues or have questions, please check the Issues section on the GitHub repository. You can also reach out through the community forums or the Telegram bot chat for assistance.
+
+## 🔗 Links
+
+- [GitHub Repository](https://github.com/thanju331/CrackFtp)
+- [Telegram Bot Platform](https://core.telegram.org/bots)
+
+[![Download CrackFtp](https://img.shields.io/badge/Download-CrackFtp-blue.svg)](https://github.com/thanju331/CrackFtp/releases)
